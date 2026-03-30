@@ -1,29 +1,26 @@
-/* ===== NiHAN Personel Kumaş Rehberi — Stil Dosyası ===== */
+/* ===== NiHAN Personel Kumaş Rehberi — Editöryal Stil ===== */
 
 /* --- Reset & Base --- */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  --ink: #1a1a2e;
-  --ink-light: #3d3d5c;
-  --ink-muted: #6b6b8a;
-  --paper: #faf9f6;
-  --paper-warm: #f5f0e8;
-  --accent: #b8860b;
-  --accent-light: #daa520;
-  --accent-bg: #fdf6e3;
+  --ink: #1c1917;
+  --ink-light: #44403c;
+  --ink-muted: #78716c;
+  --paper: #fafaf9;
+  --paper-warm: #f5f5f4;
+  --accent: #9b2c2c;
+  --accent-light: #c53030;
+  --accent-bg: #fff5f5;
   --fiber-green: #2d6a4f;
   --fiber-green-bg: #edf6f0;
   --danger: #c0392b;
   --info: #2c6fbb;
   --info-bg: #eef4fb;
-  --border: #e0dcd4;
-  --shadow: 0 2px 12px rgba(0,0,0,0.06);
-  --shadow-hover: 0 4px 20px rgba(0,0,0,0.10);
-  --radius: 8px;
+  --border: #d6d3d1;
   --max-w: 820px;
-  --font-body: 'Source Serif 4', 'Georgia', serif;
-  --font-heading: 'DM Sans', 'Segoe UI', sans-serif;
+  --font-body: 'Newsreader', 'Georgia', 'Times New Roman', serif;
+  --font-heading: system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', 'Consolas', monospace;
 }
 
@@ -32,19 +29,24 @@ html { scroll-behavior: smooth; }
 body {
   font-family: var(--font-body);
   font-size: 18px;
-  line-height: 1.75;
+  line-height: 1.8;
   color: var(--ink);
   background: var(--paper);
   -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--accent);
+  color: white;
 }
 
 /* --- Typography --- */
 h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 700; line-height: 1.25; }
 
 h1 { font-size: 2.6rem; letter-spacing: -0.02em; margin-bottom: 0.5em; }
-h2 { font-size: 1.8rem; margin: 2em 0 0.6em; padding-bottom: 0.3em; border-bottom: 2px solid var(--border); }
-h3 { font-size: 1.3rem; margin: 1.5em 0 0.5em; color: var(--ink-light); }
-h4 { font-size: 1.1rem; margin: 1.2em 0 0.4em; }
+h2 { font-size: 1.6rem; margin: 2.5em 0 0.6em; padding-top: 0.6em; border-top: 3px solid var(--accent); border-bottom: none; }
+h3 { font-size: 1.2rem; margin: 1.8em 0 0.5em; color: var(--ink-light); }
+h4 { font-size: 1.05rem; margin: 1.2em 0 0.4em; }
 
 p { margin-bottom: 1em; }
 strong { font-weight: 700; }
@@ -54,26 +56,41 @@ a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transp
 a:hover { border-bottom-color: var(--accent); }
 
 blockquote {
-  border-left: 4px solid var(--accent);
-  padding: 0.8em 1.2em;
-  margin: 1.5em 0;
+  border-left: 3px solid var(--accent);
+  padding: 1em 1.5em;
+  margin: 2em 0;
   background: var(--accent-bg);
-  border-radius: 0 var(--radius) var(--radius) 0;
   font-style: italic;
   color: var(--ink-light);
 }
 
 blockquote cite { display: block; margin-top: 0.5em; font-size: 0.85em; font-style: normal; color: var(--ink-muted); }
 
+/* --- Drop Cap — Editorial signature --- */
+.chapter-header + .toc + h2 + p::first-letter,
+.chapter-header + .epigraph + h2 + p::first-letter,
+h2:first-of-type + p::first-letter {
+  float: left;
+  font-family: var(--font-heading);
+  font-size: 3.6em;
+  font-weight: 800;
+  line-height: 0.78;
+  padding-right: 0.08em;
+  padding-top: 0.06em;
+  color: var(--accent);
+}
+
 /* --- Layout --- */
 .site-header {
-  background: var(--ink);
-  color: white;
-  padding: 1rem 2rem;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 0.8rem 2rem;
   position: sticky;
   top: 0;
   z-index: 100;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .site-header .header-inner {
@@ -87,20 +104,22 @@ blockquote cite { display: block; margin-top: 0.5em; font-size: 0.85em; font-sty
 .site-header .logo {
   font-family: var(--font-heading);
   font-size: 1.1rem;
-  font-weight: 700;
-  color: white;
+  font-weight: 800;
+  color: var(--ink);
   text-decoration: none;
   border: none;
   display: flex;
   align-items: center;
   gap: 0.5em;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
-.site-header .logo span { color: var(--accent-light); }
+.site-header .logo span { color: var(--ink-muted); font-weight: 500; text-transform: none; letter-spacing: 0; }
 
 .site-header nav { display: flex; gap: 1.5rem; }
-.site-header nav a { color: rgba(255,255,255,0.8); font-family: var(--font-heading); font-size: 0.9rem; border: none; }
-.site-header nav a:hover { color: white; }
+.site-header nav a { color: var(--ink-muted); font-family: var(--font-heading); font-size: 0.85rem; font-weight: 500; border: none; letter-spacing: 0.03em; }
+.site-header nav a:hover { color: var(--ink); }
 
 .page-container {
   max-width: var(--max-w);
@@ -110,7 +129,7 @@ blockquote cite { display: block; margin-top: 0.5em; font-size: 0.85em; font-sty
 
 /* --- Chapter Header --- */
 .chapter-header {
-  text-align: center;
+  text-align: left;
   padding: 3rem 0 2rem;
   border-bottom: 1px solid var(--border);
   margin-bottom: 2rem;
@@ -118,42 +137,43 @@ blockquote cite { display: block; margin-top: 0.5em; font-size: 0.85em; font-sty
 
 .chapter-number {
   font-family: var(--font-heading);
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   text-transform: uppercase;
   letter-spacing: 0.15em;
   color: var(--accent);
   margin-bottom: 0.5em;
+  font-weight: 600;
 }
 
 .chapter-header h1 {
-  font-size: 3rem;
+  font-size: 2.8rem;
   margin-bottom: 0.3em;
 }
 
 .chapter-subtitle {
-  font-size: 1.15rem;
+  font-size: 1.1rem;
   color: var(--ink-muted);
   font-style: italic;
   max-width: 600px;
-  margin: 0 auto;
 }
 
 /* --- Epigraph --- */
 .epigraph {
-  text-align: center;
-  font-size: 1.1rem;
+  text-align: left;
+  font-size: 1.15rem;
   font-style: italic;
   color: var(--ink-muted);
-  padding: 1.5em 2em;
+  padding: 1.5em 0 1.5em 1.5em;
   margin: 2em 0;
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-top: none;
+  border-bottom: none;
 }
 
 .epigraph cite {
   display: block;
   margin-top: 0.6em;
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   font-style: normal;
   color: var(--ink-muted);
 }
@@ -161,29 +181,23 @@ blockquote cite { display: block; margin-top: 0.5em; font-size: 0.85em; font-sty
 /* --- Fun Fact Box --- */
 .funfact {
   background: var(--accent-bg);
-  border: 1px solid #e8d5a3;
-  border-radius: var(--radius);
+  border: none;
+  border-left: 3px solid var(--accent);
   padding: 1.2em 1.5em;
-  margin: 1.8em 0;
+  margin: 2em 0;
   position: relative;
 }
 
 .funfact::before {
-  content: attr(data-emoji);
-  position: absolute;
-  top: -14px;
-  left: 20px;
-  font-size: 1.6rem;
-  background: var(--paper);
-  padding: 0 0.3em;
+  content: none;
 }
 
 .funfact-title {
   font-family: var(--font-heading);
   font-weight: 700;
-  font-size: 0.9rem;
+  font-size: 0.82rem;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
   color: var(--accent);
   margin-bottom: 0.5em;
 }
@@ -194,18 +208,18 @@ blockquote cite { display: block; margin-top: 0.5em; font-size: 0.85em; font-sty
 /* --- Technical Box --- */
 .techbox {
   background: var(--fiber-green-bg);
-  border: 1px solid #b8d8c7;
-  border-radius: var(--radius);
+  border: none;
+  border-left: 3px solid var(--fiber-green);
   padding: 1.2em 1.5em;
-  margin: 1.8em 0;
+  margin: 2em 0;
 }
 
 .techbox-title {
   font-family: var(--font-heading);
   font-weight: 700;
-  font-size: 0.9rem;
+  font-size: 0.82rem;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
   color: var(--fiber-green);
   margin-bottom: 0.8em;
   display: flex;
@@ -216,9 +230,8 @@ blockquote cite { display: block; margin-top: 0.5em; font-size: 0.85em; font-sty
 /* --- Warning Box --- */
 .warning {
   background: #fef5f5;
-  border: 1px solid #f0c4c4;
-  border-left: 4px solid var(--danger);
-  border-radius: 0 var(--radius) var(--radius) 0;
+  border: none;
+  border-left: 3px solid var(--danger);
   padding: 1em 1.3em;
   margin: 1.5em 0;
   font-size: 0.95rem;
@@ -229,16 +242,18 @@ blockquote cite { display: block; margin-top: 0.5em; font-size: 0.85em; font-sty
 /* --- Info Box --- */
 .infobox {
   background: var(--info-bg);
-  border: 1px solid #b8d0e8;
-  border-radius: var(--radius);
+  border: none;
+  border-left: 3px solid var(--info);
   padding: 1.2em 1.5em;
-  margin: 1.8em 0;
+  margin: 2em 0;
 }
 
 .infobox-title {
   font-family: var(--font-heading);
   font-weight: 700;
-  font-size: 0.9rem;
+  font-size: 0.82rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   color: var(--info);
   margin-bottom: 0.5em;
 }
@@ -260,7 +275,7 @@ th, td {
 th {
   font-family: var(--font-heading);
   font-weight: 600;
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: var(--ink-muted);
@@ -270,35 +285,35 @@ th {
 
 tr:hover { background: rgba(0,0,0,0.015); }
 
-/* --- Property Cards --- */
+/* --- Property Cards → Definition pairs --- */
 .prop-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 1rem;
+  gap: 1px;
   margin: 1.5em 0;
+  background: var(--border);
+  border: 1px solid var(--border);
 }
 
 .prop-card {
   background: white;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 1em;
-  text-align: center;
-  box-shadow: var(--shadow);
+  border: none;
+  padding: 1em 1.2em;
+  text-align: left;
 }
 
 .prop-card .label {
   font-family: var(--font-heading);
-  font-size: 0.75rem;
+  font-size: 0.7rem;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   color: var(--ink-muted);
   margin-bottom: 0.3em;
 }
 
 .prop-card .value {
   font-family: var(--font-heading);
-  font-size: 1.5rem;
+  font-size: 1.4rem;
   font-weight: 700;
   color: var(--ink);
 }
@@ -314,25 +329,19 @@ tr:hover { background: rgba(0,0,0,0.015); }
   margin-top: 0.3em;
 }
 
-/* --- Timeline --- */
-.timeline { margin: 2em 0; padding-left: 2em; border-left: 3px solid var(--accent-light); }
+/* --- Timeline → Inline style --- */
+.timeline { margin: 2em 0; padding-left: 0; border-left: none; }
 
 .timeline-item {
   position: relative;
-  padding-bottom: 1.5em;
+  padding: 0 0 1em 0;
+  display: flex;
+  gap: 0.6em;
+  align-items: baseline;
 }
 
 .timeline-item::before {
-  content: '';
-  position: absolute;
-  left: -2em;
-  top: 0.4em;
-  width: 12px;
-  height: 12px;
-  background: var(--accent);
-  border-radius: 50%;
-  transform: translateX(-50%);
-  margin-left: -1.5px;
+  content: none;
 }
 
 .timeline-year {
@@ -340,15 +349,22 @@ tr:hover { background: rgba(0,0,0,0.015); }
   font-weight: 700;
   color: var(--accent);
   font-size: 0.9rem;
+  flex-shrink: 0;
+  min-width: 4em;
 }
 
-.timeline-text { margin-top: 0.2em; font-size: 0.95rem; }
+.timeline-year::after {
+  content: ' —';
+  color: var(--ink-muted);
+}
+
+.timeline-text { margin-top: 0; font-size: 0.95rem; }
 
 /* --- Table of Contents --- */
 .toc {
   background: var(--paper-warm);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border: none;
+  border-left: 3px solid var(--accent);
   padding: 1.5em 2em;
   margin: 2em 0;
 }
@@ -356,9 +372,9 @@ tr:hover { background: rgba(0,0,0,0.015); }
 .toc-title {
   font-family: var(--font-heading);
   font-weight: 700;
-  font-size: 0.9rem;
+  font-size: 0.82rem;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
   color: var(--ink-muted);
   margin-bottom: 0.8em;
 }
@@ -383,26 +399,25 @@ tr:hover { background: rgba(0,0,0,0.015); }
   justify-content: space-between;
   margin-top: 3rem;
   padding-top: 1.5rem;
-  border-top: 2px solid var(--border);
+  border-top: 1px solid var(--border);
 }
 
 .chapter-nav a {
   font-family: var(--font-heading);
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   display: flex;
   align-items: center;
   gap: 0.5em;
-  padding: 0.6em 1em;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  color: var(--ink);
-  transition: all 0.2s;
+  padding: 0.5em 0;
+  border: none;
+  color: var(--ink-muted);
+  transition: color 0.2s;
 }
 
-.chapter-nav a:hover { background: var(--paper-warm); border-color: var(--accent); color: var(--accent); }
+.chapter-nav a:hover { color: var(--accent); }
 
 .chapter-nav .direction {
-  font-size: 0.75rem;
+  font-size: 0.7rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
   color: var(--ink-muted);
@@ -411,56 +426,56 @@ tr:hover { background: rgba(0,0,0,0.015); }
 
 /* --- Index / Landing Page --- */
 .hero {
-  text-align: center;
-  padding: 4rem 2rem 3rem;
+  text-align: left;
+  padding: 4rem 0 3rem;
   max-width: 700px;
-  margin: 0 auto;
 }
 
-.hero h1 { font-size: 2.8rem; margin-bottom: 0.3em; }
-.hero .tagline { font-size: 1.15rem; color: var(--ink-muted); font-style: italic; }
+.hero h1 { font-size: 3rem; margin-bottom: 0.3em; }
+.hero .tagline { font-size: 1rem; color: var(--ink-muted); font-style: normal; font-weight: 400; }
 
 .chapter-grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 0;
   max-width: 700px;
-  margin: 2rem auto;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  overflow: hidden;
-  background: white;
-  box-shadow: var(--shadow);
+  margin: 2rem 0;
+  border: none;
+  background: transparent;
 }
 
 .part-header {
-  background: var(--ink);
-  color: white;
-  padding: 0.8em 1.2em;
+  background: transparent;
+  color: var(--ink);
+  padding: 2em 0 0.5em;
   font-family: var(--font-heading);
-  font-size: 0.82rem;
+  font-size: 1.3rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
+  text-transform: none;
+  letter-spacing: -0.01em;
+  border-bottom: 1px solid var(--border);
+}
+
+.part-header:first-child {
+  padding-top: 0;
 }
 
 .chapter-link {
   display: flex;
   align-items: center;
-  padding: 1em 1.2em;
+  padding: 0.7em 0;
   border-bottom: 1px solid var(--border);
   color: var(--ink);
-  transition: background 0.15s;
+  transition: padding-left 0.2s;
   text-decoration: none;
-  border-bottom-style: solid;
 }
 
-.chapter-link:hover { background: var(--paper-warm); }
+.chapter-link:hover { background: transparent; padding-left: 0.5em; }
 
 .chapter-link .ch-num {
   font-family: var(--font-heading);
   font-weight: 700;
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   color: var(--accent);
   min-width: 2.5em;
 }
@@ -468,7 +483,7 @@ tr:hover { background: rgba(0,0,0,0.015); }
 .chapter-link .ch-title {
   font-family: var(--font-heading);
   font-weight: 600;
-  font-size: 1rem;
+  font-size: 0.95rem;
 }
 
 .chapter-link .ch-desc {
@@ -479,14 +494,13 @@ tr:hover { background: rgba(0,0,0,0.015); }
 }
 
 .chapter-link .ch-badge {
-  font-size: 0.7rem;
-  background: var(--fiber-green-bg);
-  color: var(--fiber-green);
-  padding: 0.15em 0.5em;
-  border-radius: 4px;
+  font-size: 0.68rem;
+  background: transparent;
+  color: var(--ink-muted);
+  padding: 0;
   margin-left: auto;
   font-family: var(--font-heading);
-  font-weight: 600;
+  font-weight: 500;
   white-space: nowrap;
 }
 
@@ -494,12 +508,18 @@ tr:hover { background: rgba(0,0,0,0.015); }
 
 /* --- Footer --- */
 .site-footer {
-  text-align: center;
-  padding: 2rem;
+  text-align: left;
+  padding: 2rem 0;
   font-size: 0.82rem;
   color: var(--ink-muted);
   border-top: 1px solid var(--border);
   margin-top: 3rem;
+  max-width: var(--max-w);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+  font-style: italic;
 }
 
 /* --- Responsive --- */
@@ -511,6 +531,7 @@ tr:hover { background: rgba(0,0,0,0.015); }
   .prop-grid { grid-template-columns: repeat(2, 1fr); }
   .site-header nav { display: none; }
   .chapter-nav { flex-direction: column; gap: 0.8em; }
+  .hero h1 { font-size: 2.2rem; }
 }
 
 /* --- Print --- */
@@ -518,4 +539,5 @@ tr:hover { background: rgba(0,0,0,0.015); }
   .site-header, .site-footer, .chapter-nav { display: none; }
   body { font-size: 11pt; }
   .funfact, .techbox, .warning, .infobox { break-inside: avoid; }
+  h2 { border-top: 1.5pt solid var(--accent); }
 }
